@@ -1,5 +1,6 @@
 ## 5.6.2 (Next)
 
+* [#172](https://github.com/radar/distance_of_time_in_words/issues/172): Run the benchmarks in `benchmarks/` under Duel with duel-benchmark - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ## 5.6.1 (2026/09/09)

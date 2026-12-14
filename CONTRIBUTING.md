@@ -32,3 +32,12 @@ refactoring and documentation changes require no new tests. If you are adding
 functionality or fixing a bug, we need tests!
 
 4. Push to your fork and submit a pull request.
+
+## Benchmarks
+
+The scripts in `benchmarks/` use [benchmark-ips](https://github.com/evanphx/benchmark-ips), and run with `ruby benchmarks/time_hash_bench.rb`. [Duel](https://github.com/sferik/duel-ruby) runs them too, through [duel-benchmark](https://github.com/dblock/duel-benchmark), against a baseline, and fails if a benchmark got slower. Their gems are in `benchmarks/Gemfile`, as dotiw uses ActionView when it is in the bundle. The Perf workflow runs Duel on every pull request, and puts its report in the job summary. The Perf Comment workflow comments on the pull request with the report when a benchmark fails.
+
+```sh
+BUNDLE_GEMFILE=benchmarks/Gemfile bundle install
+BUNDLE_GEMFILE=benchmarks/Gemfile bundle exec duel
+```

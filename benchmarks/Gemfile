@@ -1,0 +1,13 @@
+# frozen_string_literal: true
+
+# The gems for the benchmarks that Duel runs: BUNDLE_GEMFILE=benchmarks/Gemfile bundle exec duel
+# They are kept out of the main Gemfile, as dotiw uses ActionView when it is in the bundle.
+source 'https://rubygems.org'
+
+gemspec path: '..'
+
+gem 'actionview'
+gem 'benchmark-ips'
+gem 'benchmark-memory'
+gem 'duel'
+gem 'duel-benchmark', '~> 0.1'

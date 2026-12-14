@@ -1,0 +1,25 @@
+name: Perf
+
+# Duel compares a pull request with the branch it targets, runs the benchmarks in benchmarks/ for both,
+# and fails if one got slower. Its report is in the job summary, and the Perf Comment workflow comments with it when a
+# benchmark fails. The gems for the benchmarks are in
+# benchmarks/Gemfile, which keeps ActionView out of the project's own bundle.
+on:
+  pull_request:
+
+# A newer push to a pull request cancels the run, as only its newest commit's result counts.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  duel:
+    uses: sferik/duel-ruby/.github/workflows/duel.yml@8f022d4d29ecd8e164edb9ab737a885b7ece2d4c # v0.3.2
+    permissions:
+      contents: read
+      pull-requests: read
+    with:
+      ruby-version: '4.0'
+      gemfile: benchmarks/Gemfile
