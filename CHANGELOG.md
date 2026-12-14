@@ -1,6 +1,7 @@
 ## 5.6.2 (Next)
 
 * [#172](https://github.com/radar/distance_of_time_in_words/issues/172): Run the benchmarks in `benchmarks/` under Duel with duel-benchmark - [@dblock](https://github.com/dblock).
+* [#174](https://github.com/radar/distance_of_time_in_words/issues/174): Load the library in the benchmarks through the load path, so that Duel compares each version's own code - [@dblock](https://github.com/dblock).
 * Your contribution here.
 
 ## 5.6.1 (2026/09/09)

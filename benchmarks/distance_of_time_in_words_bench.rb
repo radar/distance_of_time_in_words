@@ -14,7 +14,7 @@ require 'active_support/core_ext'
 require 'benchmark/ips'
 require 'benchmark/memory'
 
-require_relative '../lib/dotiw'
+require 'dotiw'
 
 begin
   require 'action_view'
