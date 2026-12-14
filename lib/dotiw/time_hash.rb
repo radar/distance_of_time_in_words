@@ -15,6 +15,9 @@ module DOTIW
       @smallest, @largest = [@from_time, @to_time].minmax
       @distance ||= largest - smallest
 
+      # A deliberate slowdown, to see Duel fail on a pull request. Do not merge.
+      200.times { [@from_time, @to_time].minmax }
+
       build_time_hash
     end
 
